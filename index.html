@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Content Feed</title>
+</head>
+<body>
+<h1>Latest Updates</h1>
+<div id="feed-container">
+</div>
+<!-- <div>
+    <title>Puku</title>
+    <title>saurey</title>
+    <Descriptin>saurey's babe</Descriptin>
+    <Descriptin>puku's babe</Descriptin>
+</div> -->
+<script >
+   const container = document.getElementById('feed-container')
+
+
+   const data = fetch('http://127.0.0.1:8000/feeds')
+   .then(response => {
+       if (!response.ok) throw new Error('Network response was not ok');
+       return response.json();
+   })
+   .then(data => {
+       data.forEach((item) => {
+       const card = document.createElement('div');
+       card.innerHTML = `
+           <h2>${item.title}</h2>
+           <p>${item.description}</p>
+           <div class="uploader">Posted by User: ram </div>
+           </br>
+       `;
+       container.appendChild(card);
+  })
+   })
+   .catch(error => {
+       console.error('Error:', error);
+   });
+ 
+ </script>
+</body>
+</html>
